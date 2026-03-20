@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="hr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notafilija | Sveobuhvatni Digitalni Arhiv</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        latte: '#fdfaf5',
+                        gold: '#b8962d',
+                        espresso: '#3d3522',
+                        creme: '#f5efe0',
+                        warning: '#d97706',
+                        success: '#059669',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #fdfaf5; color: #3d3522; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fdfaf5; }
+        ::-webkit-scrollbar-thumb { background: #b8962d; border-radius: 10px; }
+        #mobile-menu { transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .scrolled-nav { background-color: rgba(253, 250, 245, 0.95); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); backdrop-filter: blur(8px); }
+        .gradient-text { background: linear-gradient(to right, #b8962d, #8a6d1d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); }
+        .step-number { font-size: 4rem; opacity: 0.1; position: absolute; top: -1rem; left: 0; font-weight: 800; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigacija -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center">
+        <a href="#" class="text-2xl font-serif font-bold tracking-tighter text-espresso">
+            NOTA<span class="text-gold">FILIJA</span>
+        </a>
+        <div class="hidden lg:flex space-x-8 font-semibold text-sm uppercase tracking-widest">
+            <a href="#pocetno" class="hover:text-gold transition-colors">Edukacija</a>
+            <a href="#vrijednost" class="hover:text-gold transition-colors">Vrijednost</a>
+            <a href="#ocuvanje" class="hover:text-gold transition-colors">Očuvanje</a>
+            <a href="#pakiranje" class="hover:text-gold transition-colors">Pakiranje</a>
+            <a href="#faq" class="hover:text-gold transition-colors">FAQ</a>
+        </div>
+        <button onclick="toggleMenu(true)" class="lg:hidden text-espresso focus:outline-none">
+            <i class="fa-solid fa-bars-staggered text-2xl"></i>
+        </button>
+    </nav>
+
+    <!-- Mobilni izbornik -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-espresso translate-x-full flex flex-col items-center justify-center space-y-8 text-latte text-2xl font-serif">
+        <button onclick="toggleMenu(false)" class="absolute top-8 right-8 text-latte"><i class="fa-solid fa-xmark text-3xl"></i></button>
+        <a href="#pocetno" onclick="toggleMenu(false)" class="hover:text-gold">Edukacija</a>
+        <a href="#vrijednost" onclick="toggleMenu(false)" class="hover:text-gold">Vrijednost</a>
+        <a href="#ocuvanje" onclick="toggleMenu(false)" class="hover:text-gold">Očuvanje</a>
+        <a href="#pakiranje" onclick="toggleMenu(false)" class="hover:text-gold">Pakiranje</a>
+        <a href="#faq" onclick="toggleMenu(false)" class="hover:text-gold">FAQ</a>
+    </div>
+
+    <!-- Hero Sekcija -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20">
+        <div class="max-w-5xl">
+            <span class="inline-block px-4 py-1 border border-gold text-gold rounded-full text-xs font-semibold uppercase tracking-[0.3em] mb-6">
+                Kompletna Enciklopedija Kolekcionarstva
+            </span>
+            <h1 class="text-5xl md:text-8xl font-serif font-bold mb-8 leading-tight">
+                Umjetnost i povijest <br> <span class="gradient-text italic italic-serif">papirnog novca</span>
+            </h1>
+            <p class="text-lg md:text-xl text-espresso/70 mb-10 max-w-3xl mx-auto leading-relaxed text-justify md:text-center">
+                Dobrodošli u najiscrpniji vodič kroz notafiliju. Od prepoznavanja vodenog žiga do tajni UNC gradacije – ovdje ćete pronaći sve što je potrebno za razumijevanje i uspješno bavljenje ovim plemenitim hobijem.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#pocetno" class="bg-espresso text-latte px-10 py-5 rounded-full font-semibold hover:bg-gold transition-all shadow-xl text-lg">
+                    Započni učenje
+                </a>
+                <a href="#pakiranje" class="border border-espresso/20 px-10 py-5 rounded-full font-semibold hover:bg-creme transition-all text-lg">
+                    Kako pakirati?
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. OSNOVE I EDUKACIJA -->
+    <section id="pocetno" class="py-24 px-6 md:px-12 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <h2 class="text-4xl font-serif font-bold mb-8">Što je zapravo Notafilija?</h2>
+                    <div class="space-y-6 text-espresso/80 leading-relaxed text-justify">
+                        <p>
+                            Notafilija je hobi i grana kolekcionarstva koja se bavi skupljanjem, proučavanjem i očuvanjem papirnog novca. Dok <strong>numizmatika</strong> obuhvaća i kovanice i novčanice, notafilija se fokusira <strong>isključivo</strong> na papirni novac.
+                        </p>
+                        <p>
+                            To je putovanje kroz povijest, ekonomiju i umjetnost. Svaka novčanica priča priču o zemlji, njezinim vladarima, flori, fauni ili tehnološkom napretku kroz njezine sigurnosne elemente.
+                        </p>
+                        <div class="bg-creme p-6 rounded-2xl border-l-4 border-gold">
+                            <h4 class="font-bold text-espresso mb-2">Kako najbolje započeti?</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>Novčanice iz vlastite zemlje (poznata povijest)</li>
+                                <li>Stariji primjerci iz redovnog optjecaja</li>
+                                <li>Tematske kolekcije (npr. životinje, dvorci, ratne novčanice)</li>
+                                <li>Inflacijske novčanice (zanimljive zbog velikih nula)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="p-8 bg-latte rounded-2xl border border-creme">
+                        <i class="fa-solid fa-microscope text-gold text-3xl mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Sigurnost</h3>
+                        <p class="text-sm text-espresso/70">Naučite prepoznati vodeni žig, zaštitne niti i mikrotisak kao ključne elemente originalnosti.</p>
+                    </div>
+                    <div class="p-8 bg-latte rounded-2xl border border-creme">
+                        <i class="fa-solid fa-fingerprint text-gold text-3xl mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Serijski brojevi</h3>
+                        <p class="text-sm text-espresso/70">Brojevi poput 000001 ili palindroma (radar) mogu višestruko povećati vrijednost.</p>
+                    </div>
+                    <div class="p-8 bg-latte rounded-2xl border border-creme">
+                        <i class="fa-solid fa-triangle-exclamation text-gold text-3xl mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Greške</h3>
+                        <p class="text-sm text-espresso/70">Krivi rez ili pomaknuti tisak nisu smeće – to su rariteti koje kolekcionari obožavaju.</p>
+                    </div>
+                    <div class="p-8 bg-latte rounded-2xl border border-creme">
+                        <i class="fa-solid fa-vial text-gold text-3xl mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Polimer</h3>
+                        <p class="text-sm text-espresso/70">Moderna plastika koja mijenja svijet notafilije. Otpornija na habanje i vlagu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. VRIJEDNOST I GRADACIJA -->
+    <section id="vrijednost" class="py-24 px-6 md:px-12 bg-creme/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif font-bold mb-4">Vrijednost i Gradacija</h2>
+                <p class="text-espresso/60 max-w-2xl mx-auto italic text-lg">"Stara novčanica nije automatski vrijedna. Vrijednost je spoj rijetkosti i savršenog stanja."</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-creme">
+                    <h3 class="text-2xl font-serif font-bold mb-6 flex items-center">
+                        <i class="fa-solid fa-award text-gold mr-3"></i> Standardne Kategorije Očuvanosti
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-green-50 rounded-xl border border-green-100">
+                            <span class="text-2xl font-bold text-green-700 w-20">UNC</span>
+                            <div class="ml-4">
+                                <h4 class="font-bold">Uncirculated (Neupotrebljena)</h4>
+                                <p class="text-sm text-espresso/70">Savršena, bez ijednog pregiba, oštri kutovi, originalni sjaj papira.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-blue-50 rounded-xl border border-blue-100">
+                            <span class="text-2xl font-bold text-blue-700 w-20">XF</span>
+                            <div class="ml-4">
+                                <h4 class="font-bold">Extremely Fine (Vrlo dobro očuvana)</h4>
+                                <p class="text-sm text-espresso/70">Maksimalno jedan lagani pregib, minimalni tragovi rukovanja.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-amber-50 rounded-xl border border-amber-100">
+                            <span class="text-2xl font-bold text-amber-700 w-20">VF</span>
+                            <div class="ml-4">
+                                <h4 class="font-bold">Very Fine (Dobro očuvana)</h4>
+                                <p class="text-sm text-espresso/70">Nekoliko pregiba, papir je i dalje čist, ali se vidi da je bila u optjecaju.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-espresso text-latte p-8 rounded-3xl shadow-xl">
+                    <h3 class="text-xl font-serif font-bold mb-6 text-gold">Što podiže cijenu?</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-star text-gold mt-1"></i>
+                            <div>
+                                <span class="font-bold block">Star notes (*)</span>
+                                <span class="text-sm text-latte/60 italic">Zamjenske novčanice tiskane umjesto onih s greškom. Rjeđe su.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-eye text-gold mt-1"></i>
+                            <div>
+                                <span class="font-bold block">Proof & Specimen</span>
+                                <span class="text-sm text-latte/60 italic">Uzorci koji nikada nisu smjeli u ruke javnosti. Ekstremno vrijedni.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. NOVO: KAKO PAKIRATI NOVČANICE (Majstorski vodič) -->
+    <section id="pakiranje" class="py-24 px-6 md:px-12 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif font-bold mb-4">Kako pravilno pakirati novčanice?</h2>
+                <p class="text-espresso/60 max-w-2xl mx-auto">Bilo da ih pohranjujete dugoročno ili šaljete poštom, pravilan "pakirni protokol" sprječava nastanak kobnih nabora i oštećenja.</p>
+            </div>
+
+            <!-- Proces u koracima -->
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Korak 1 -->
+                <div class="bg-latte p-8 rounded-3xl relative border border-creme card-hover">
+                    <span class="step-number">01</span>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-gold text-white rounded-full flex items-center justify-center mb-6 shadow-lg">
+                            <i class="fa-solid fa-hand-sparkles"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4 italic">Primarna zaštita</h4>
+                        <p class="text-sm text-espresso/70 leading-relaxed text-justify">
+                            Novčanica <strong>uvijek</strong> prvo ide u pojedinačni zaštitni omot (sleeves). Koristite isključivo polipropilen bez kiselina. Nikada nemojte gurati više novčanica u isti omot jer trenje može oštetiti tisak.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Korak 2 -->
+                <div class="bg-latte p-8 rounded-3xl relative border border-creme card-hover">
+                    <span class="step-number">02</span>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-gold text-white rounded-full flex items-center justify-center mb-6 shadow-lg">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4 italic">Metoda "Sendviča"</h4>
+                        <p class="text-sm text-espresso/70 leading-relaxed text-justify">
+                            Ako novčanicu šaljete poštom, stavite je između dva komada <strong>čvrstog i debljeg kartona</strong> koji su barem 2 cm širi od same novčanice. Karton sprječava savijanje u poštanskim sortirnicama.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Korak 3 -->
+                <div class="bg-latte p-8 rounded-3xl relative border border-creme card-hover">
+                    <span class="step-number">03</span>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-gold text-white rounded-full flex items-center justify-center mb-6 shadow-lg">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4 italic">Finalni sloj</h4>
+                        <p class="text-sm text-espresso/70 leading-relaxed text-justify">
+                            Zalijepite rubove kartona (pazite da ljepilo/traka ne dodirne novčanicu!) i sve stavite u podstavljenu kovertu (bubble mailer). Vodootporna vrećica unutar koverte je dodatan plus za zaštitu od vlage.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pro Tips za pakiranje -->
+            <div class="mt-16 bg-espresso text-latte p-10 rounded-[3rem] shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold text-gold mb-6">Savjeti za profesionalno pakiranje</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-success text-lg"></i>
+                                <span>Koristite <strong>pincetu s mekim vrhovima</strong> pri stavljanju u omot.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-success text-lg"></i>
+                                <span>Nikada ne lijepite traku direktno na zaštitni omot novčanice.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-success text-lg"></i>
+                                <span>Uvijek pišite adresu <strong>prije</strong> nego što ubacite novčanicu.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-success text-lg"></i>
+                                <span>Izbjegavajte korištenje klamerica u blizini novčanica.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+                        <h4 class="font-bold text-gold mb-4 uppercase tracking-widest text-xs">Što izbjegavati?</h4>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-red-500/10 border-l-4 border-red-500 rounded-r-xl">
+                                <p class="text-sm font-semibold">Obični papirni omoti</p>
+                                <p class="text-xs text-latte/60">Papir iz koverti često sadrži kiseline koje s godinama mogu uzrokovati "foxing" (smeđe mrlje).</p>
+                            </div>
+                            <div class="p-4 bg-red-500/10 border-l-4 border-red-500 rounded-r-xl">
+                                <p class="text-sm font-semibold">Tanka plastika za kućanstvo</p>
+                                <p class="text-xs text-latte/60">Folija za hranu je najgori neprijatelj. Previše je meka i puna plastifikatora.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OČUVANJE I OPREMA -->
+    <section id="ocuvanje" class="py-24 px-6 md:px-12 bg-creme/20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-serif font-bold mb-12 text-center">Pravila stručnog čuvanja</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-2xl border border-creme">
+                        <h4 class="text-xl font-bold mb-4 flex items-center text-espresso">
+                            <i class="fa-solid fa-shield-virus text-gold mr-3"></i> Zašto je PVC opasan?
+                        </h4>
+                        <p class="text-sm text-espresso/70 mb-4 text-justify">
+                            Obična plastika (PVC) s vremenom ispušta kemikalije i plastifikatore koji reagiraju s papirom i tintom. To uzrokuje "lijepljenje" novčanice za foliju i trajno mijenja njezinu teksturu i boju.
+                        </p>
+                        <div class="flex gap-4">
+                            <div class="px-4 py-2 bg-green-100 text-green-800 rounded-lg font-bold text-xs">PP (Polipropilen) - DA</div>
+                            <div class="px-4 py-2 bg-red-100 text-red-800 rounded-lg font-bold text-xs">PVC - NE</div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-white rounded-xl shadow-sm border border-creme">
+                            <h5 class="font-bold mb-2">Brendovi</h5>
+                            <p class="text-xs">Leuchtturm je zlatni standard. Koriste folije bez kiseline.</p>
+                        </div>
+                        <div class="p-6 bg-white rounded-xl shadow-sm border border-creme">
+                            <h5 class="font-bold mb-2">Vlaga</h5>
+                            <p class="text-xs text-justify">Vlaga brže uništava papir nego bilo koja plastika. Čuvajte na suhom!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 p-8 rounded-3xl border border-red-100">
+                    <h4 class="text-xl font-bold mb-6 text-red-800 flex items-center">
+                        <i class="fa-solid fa-circle-exclamation mr-3"></i> Najčešće greške (NE RADITI)
+                    </h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-center gap-3 text-red-700">
+                            <i class="fa-solid fa-xmark-circle"></i>
+                            <span><strong>Pranje:</strong> Svako pranje drastično ruši vrijednost.</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-red-700">
+                            <i class="fa-solid fa-xmark-circle"></i>
+                            <span><strong>Peglanje:</strong> Ne pokušavajte "izravnati" novčanicu peglom.</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-red-700">
+                            <i class="fa-solid fa-xmark-circle"></i>
+                            <span><strong>Direktno svjetlo:</strong> Boje brzo blijede na suncu.</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-red-700">
+                            <i class="fa-solid fa-xmark-circle"></i>
+                            <span><strong>Lijepljenje:</strong> Selotejp je smrt za papirni novac.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FAQ PROŠIRENI -->
+    <section id="faq" class="py-24 px-6 md:px-12 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold mb-4">Velika baza pitanja i odgovora</h2>
+                <p class="text-espresso/60 italic">Brzi odgovori na najčešće nedoumice kolekcionara.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-latte/50 rounded-2xl border border-creme overflow-hidden">
+                    <button class="w-full p-6 text-left flex justify-between items-center" onclick="toggleAccordion(this)">
+                        <span class="font-bold">Mogu li koristiti obične plastične folije iz knjižare?</span>
+                        <i class="fa-solid fa-chevron-down text-gold"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 px-6 pb-0 opacity-0 bg-white">
+                        <p class="py-4 text-sm text-espresso/80 border-t border-creme/50">
+                            Ne preporučuje se. Većina "office" folija sadrži PVC ili kiseline koje su dugoročno štetne. Uvijek tražite folije s oznakom "Acid-free" ili "Archival quality".
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-latte/50 rounded-2xl border border-creme overflow-hidden">
+                    <button class="w-full p-6 text-left flex justify-between items-center" onclick="toggleAccordion(this)">
+                        <span class="font-bold">Što s novčanicama iz bivše Jugoslavije?</span>
+                        <i class="fa-solid fa-chevron-down text-gold"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 px-6 pb-0 opacity-0 bg-white">
+                        <p class="py-4 text-sm text-espresso/80 border-t border-creme/50">
+                            Tržište je aktivno. Većina je česta, ali rariteti u UNC stanju ili s rijetkim serijskim brojevima postižu odlične cijene na aukcijama.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-latte/50 rounded-2xl border border-creme overflow-hidden">
+                    <button class="w-full p-6 text-left flex justify-between items-center" onclick="toggleAccordion(this)">
+                        <span class="font-bold">Kako pravilno organizirati album?</span>
+                        <i class="fa-solid fa-chevron-down text-gold"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 px-6 pb-0 opacity-0 bg-white">
+                        <p class="py-4 text-sm text-espresso/80 border-t border-creme/50">
+                            Najbolje je organizirati po regijama ili državama, a zatim kronološki. Ostavite mjesta za nove serije kako ne biste morali stalno preslagivati cijelu kolekciju i time riskirati oštećenja pri rukovanju.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Podnožje -->
+    <footer class="py-20 px-6 md:px-12 bg-espresso text-latte border-t border-white/5">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h3 class="font-serif font-bold text-3xl mb-4 text-gold tracking-tighter">NOTAFILIJA</h3>
+                <p class="text-latte/50 text-sm leading-relaxed text-justify">
+                    Digitalni arhiv posvećen edukaciji o papirnom novcu. Cilj nam je educirati početnike i iskusne kolekcionare o pravilnom čuvanju, prepoznavanju i trgovini novčanicama.
+                </p>
+            </div>
+            
+            <div class="flex flex-col items-center md:items-start space-y-3">
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-2">Linkovi</h4>
+                <a href="#pocetno" class="hover:text-gold transition-colors text-sm">Edukacija</a>
+                <a href="#pakiranje" class="hover:text-gold transition-colors text-sm">Vodič za Pakiranje</a>
+                <a href="#ocuvanje" class="hover:text-gold transition-colors text-sm">Pravila Čuvanja</a>
+                <a href="#faq" class="hover:text-gold transition-colors text-sm">Baza Pitanja</a>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end">
+                <div class="bg-latte/10 p-6 rounded-2xl border border-white/10 w-full md:w-auto text-right">
+                    <p class="font-bold text-gold mb-1 italic">Čuvajmo povijest.</p>
+                    <p class="text-xs text-latte/60">Svijet Novca 2026.</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-16 pt-8 border-t border-white/5 text-center text-[10px] text-latte/30 tracking-[0.3em] uppercase">
+            &copy; 2026 NOTAFILIJA ARHIV. Sva prava pridržana.
+        </div>
+    </footer>
+
+    <script>
+        // Navigacija transformacija
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled-nav');
+                nav.classList.replace('py-4', 'py-2');
+            } else {
+                nav.classList.remove('scrolled-nav');
+                nav.classList.replace('py-2', 'py-4');
+            }
+        });
+
+        // Mobilni menu
+        function toggleMenu(open) {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full', !open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        // Accordion logika
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            const isOpen = content.classList.contains('max-h-[1000px]');
+            
+            if (!isOpen) {
+                content.classList.replace('max-h-0', 'max-h-[1000px]');
+                content.classList.replace('opacity-0', 'opacity-100');
+                content.classList.add('pb-6');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.replace('max-h-[1000px]', 'max-h-0');
+                content.classList.replace('opacity-100', 'opacity-0');
+                content.classList.remove('pb-6');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Animacije na skrol
+        const reveal = () => {
+            document.querySelectorAll('section').forEach(s => {
+                const rect = s.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 150) {
+                    s.style.opacity = '1';
+                    s.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        document.querySelectorAll('section').forEach(s => {
+            if(s.id !== 'hero') {
+                s.style.opacity = '0';
+                s.style.transform = 'translateY(40px)';
+                s.style.transition = 'all 1s cubic-bezier(0.22, 1, 0.36, 1)';
+            }
+        });
+
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+    </script>
+</body>
+</html>
